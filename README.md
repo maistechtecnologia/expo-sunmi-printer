@@ -1,5 +1,10 @@
 # expo-sunmi-printer
 
+[![npm version](https://img.shields.io/npm/v/@maistechtecnologia/expo-sunmi-printer)](https://www.npmjs.com/package/@maistechtecnologia/expo-sunmi-printer)
+[![npm downloads](https://img.shields.io/npm/dm/@maistechtecnologia/expo-sunmi-printer)](https://www.npmjs.com/package/@maistechtecnologia/expo-sunmi-printer)
+[![CI](https://github.com/maistechtecnologia/expo-sunmi-printer/actions/workflows/ci.yml/badge.svg)](https://github.com/maistechtecnologia/expo-sunmi-printer/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
 Thermal receipt printing for Expo and React Native on Android:
 
 - **SUNMI built-in printers** (P2, V2, V2 Pro and other handhelds with an internal printer), through the official SUNMI printer service: accented text, free font sizes, printer status and a real print confirmation.
@@ -17,14 +22,14 @@ You describe a receipt once, as plain data, and the library prints it on whichev
 Open source under the MIT license. Contributions and printer compatibility reports
 are welcome; see [Contributing](./CONTRIBUTING.md).
 
-The package has not been published to npm yet. The npm command below is for the
-upcoming release. To try the current code, clone this repository and follow the
-[development setup](./CONTRIBUTING.md#set-up).
+Version **0.1.0** is available on [npm](https://www.npmjs.com/package/@maistechtecnologia/expo-sunmi-printer)
+under the `@maistechtecnologia` organization. Install it with the command below.
+To work on the library, follow the [development setup](./CONTRIBUTING.md#set-up).
 
 Development baseline: Expo SDK 58 / React Native 0.88. Other versions have not yet
 been verified. Hardware compatibility is limited to the reports listed below.
 
-## Install (after npm publication)
+## Install
 
 ```sh
 npx expo install @maistechtecnologia/expo-sunmi-printer
