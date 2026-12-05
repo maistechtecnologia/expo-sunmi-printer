@@ -12,7 +12,19 @@ You describe a receipt once, as plain data, and the library prints it on whichev
 
 > Not affiliated with or endorsed by SUNMI. "SUNMI" is a trademark of its owner and is used here only to describe compatibility.
 
-## Install
+## Project status
+
+Open source under the MIT license. Contributions and printer compatibility reports
+are welcome; see [Contributing](./CONTRIBUTING.md).
+
+The package has not been published to npm yet. The npm command below is for the
+upcoming release. To try the current code, clone this repository and follow the
+[development setup](./CONTRIBUTING.md#set-up).
+
+Development baseline: Expo SDK 58 / React Native 0.88. Other versions have not yet
+been verified. Hardware compatibility is limited to the reports listed below.
+
+## Install (after npm publication)
 
 ```sh
 npx expo install @maistechtecnologia/expo-sunmi-printer
@@ -138,7 +150,7 @@ Reports for other devices are welcome.
 
 ```sh
 npm install
-npm run lint && npm test && npm run build
+npm run lint && npm run typecheck && npm test && npm run build
 
 # example app (Android device connected over adb)
 cd example
