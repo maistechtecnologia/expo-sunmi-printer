@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 - 2026-12-05
+
+- Fix Bluetooth printing on Android 12+ when only BLUETOOTH_CONNECT is granted.
+- Skip discovery cancellation without BLUETOOTH_SCAN; paired printers do not require scanning.
+
 ## 0.1.1 - 2026-12-05
 
 - Update npm documentation to reflect package availability.
