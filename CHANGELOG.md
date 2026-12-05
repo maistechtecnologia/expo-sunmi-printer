@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 - 2026-12-05
+
+- Update npm documentation to reflect package availability.
+- Add npm version, downloads, CI, and license badges to both READMEs.
+- No runtime changes.
+
 ## 0.1.0 — unreleased
 
 - Built-in printer goes through the official SUNMI printer SDK (`com.sunmi:printerlibrary` 1.0.24, Apache-2.0): accented text prints as is, each job runs as a transaction and `print` resolves only when the printer confirms it, with error codes such as `ERR_OUT_OF_PAPER`, `ERR_COVER_OPEN` and `ERR_OVERHEATED`. Without the SUNMI printer service, it falls back to ESC/POS over the virtual `InnerPrinter`.
