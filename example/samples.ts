@@ -12,6 +12,13 @@ export function testPage(device: string): Receipt {
       { type: 'columns', left: 'Date', right: now() },
       { type: 'text', text: 'normal / bold / underline', bold: true, underline: true },
       { type: 'text', text: 'Tall text', size: 'tall' },
+      { type: 'divider' },
+      { type: 'text', text: 'Font A: 32 characters per line' },
+      { type: 'text', text: '12345678901234567890123456789012' },
+      { type: 'divider', font: 'b' },
+      { type: 'text', text: 'Font B: 42 characters per line', font: 'b' },
+      { type: 'text', text: '123456789012345678901234567890123456789012', font: 'b' },
+      { type: 'columns', left: 'Condensed columns', right: '1,234.56', font: 'b' },
     ],
   };
 }

@@ -26,7 +26,7 @@ This package has native code, so it does not run in Expo Go. Use a [development 
 import { print } from '@maistechtecnologia/expo-sunmi-printer';
 
 await print({
-  columns: 32, // 58 mm paper; use 48 for 80 mm
+  paper: '58mm', // or '80mm'
   blocks: [
     { type: 'text', text: 'DEMO BURGER CO.', align: 'center', bold: true, size: 'large' },
     { type: 'divider' },
@@ -50,14 +50,28 @@ await print(receipt, { type: 'bluetooth', address: printer.address });
 
 | Block | Fields |
 | --- | --- |
-| `text` | `text`, `align` (`left` \| `center` \| `right`), `bold`, `underline`, `size` (`normal` \| `tall` \| `large`). Long text wraps at word boundaries. |
-| `columns` | `left`, `right`, `bold`. Right side is aligned to the paper edge. |
-| `divider` | `char` (default `-`) |
+| `text` | `text`, `align` (`left` \| `center` \| `right`), `bold`, `underline`, `size` (`normal` \| `tall` \| `large`), `font`. Long text wraps at word boundaries. |
+| `columns` | `left`, `right`, `bold`, `font`. Right side is aligned to the paper edge. |
+| `divider` | `char` (default `-`), `font` |
 | `qrcode` | `data`, `size` (1–16, default 5) |
 | `feed` | `lines` |
 | `raw` | `bytes`: raw ESC/POS, for anything not covered above |
 
-`Receipt` options: `columns` (default 32), `feedLines` at the end (default 4) and `cut` (default `false`, only for printers with a cutter).
+`Receipt` options: `paper`, `columns`, `font`, `feedLines` at the end (default 4) and `cut` (default `false`, only for printers with a cutter).
+
+## Paper sizes and fonts
+
+| `paper` | Font A (default) | Font B (`font: 'b'`) |
+| --- | --- | --- |
+| `58mm` (default) | 32 characters | 42 characters |
+| `80mm` | 48 characters | 64 characters |
+
+- Line wrapping, column alignment, dividers and `large` text all follow the width.
+- Font B is a condensed font: more text per line, smaller print. Set it for the whole receipt (`font: 'b'`) or per block.
+- Some 80 mm printers have a narrower printable area. Pass `columns` with the font A width (for example `columns: 42`); font B is derived from it.
+- `paperColumns(paper, font)` returns the width, if you lay out text yourself.
+
+SUNMI handhelds (V and P series) take 58 mm paper only. 80 mm applies to external Bluetooth printers and to devices with 80 mm printers.
 
 ## API
 
@@ -65,6 +79,7 @@ await print(receipt, { type: 'bluetooth', address: printer.address });
 | --- | --- |
 | `print(receipt, target?)` | Encodes and prints a receipt. |
 | `printRaw(bytes, target?)` | Sends raw ESC/POS bytes. |
+| `paperColumns(paper, font?)` | Characters per line for a paper width and font. |
 | `encodeReceipt(receipt)` | Returns the ESC/POS bytes without printing (useful for tests, previews or sending them elsewhere). |
 | `hasBuiltInPrinter()` | `true` on SUNMI devices with an internal printer. |
 | `listPairedPrinters()` | Paired Bluetooth devices that may be printers (computers and audio devices are skipped). |

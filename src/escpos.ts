@@ -1,4 +1,4 @@
-import type { Align, Block, Receipt, TextSize } from './types';
+import type { Align, Block, Font, Paper, Receipt, TextSize } from './types';
 
 const ESC = 0x1b;
 const GS = 0x1d;
@@ -129,6 +129,20 @@ export function columns(left: string, right: string, width: number): string {
   return left.slice(0, Math.max(0, width - right.length - 1)) + ' ' + right;
 }
 
+const PAPER_COLUMNS: Record<Paper, number> = { '58mm': 32, '80mm': 48 };
+
+/** Characters per line for a paper width and font: 58mm → 32 (a) / 42 (b); 80mm → 48 (a) / 64 (b). */
+export function paperColumns(paper: Paper, font: Font = 'a'): number {
+  return fontColumns(PAPER_COLUMNS[paper], font);
+}
+
+/** Font B glyphs are 9 dots wide instead of 12, so a line holds 4/3 as many characters. */
+function fontColumns(columnsA: number, font: Font): number {
+  return font === 'b' ? Math.floor((columnsA * 12) / 9) : columnsA;
+}
+
+type Layout = { columnsA: number; font: Font };
+
 const ALIGN: Record<Align, number> = { left: 0, center: 1, right: 2 };
 const SIZE: Record<TextSize, number> = { normal: 0x00, tall: 0x01, large: 0x11 };
 
@@ -142,9 +156,16 @@ class ByteWriter {
   }
 }
 
-function encodeBlock(w: ByteWriter, block: Block, cols: number) {
+function selectFont(w: ByteWriter, layout: Layout, font: Font | undefined): number {
+  const f = font ?? layout.font;
+  w.push(ESC, 0x4d, f === 'b' ? 1 : 0);
+  return fontColumns(layout.columnsA, f);
+}
+
+function encodeBlock(w: ByteWriter, block: Block, layout: Layout) {
   switch (block.type) {
     case 'text': {
+      const cols = selectFont(w, layout, block.font);
       const size = block.size ?? 'normal';
       const width = size === 'large' ? Math.floor(cols / 2) : cols;
       w.push(ESC, 0x61, ALIGN[block.align ?? 'left']);
@@ -158,18 +179,22 @@ function encodeBlock(w: ByteWriter, block: Block, cols: number) {
       w.push(ESC, 0x61, 0);
       return;
     }
-    case 'columns':
+    case 'columns': {
+      const cols = selectFont(w, layout, block.font);
       if (block.bold) w.push(ESC, 0x45, 1);
       w.text(columns(toAscii(block.left), toAscii(block.right), cols) + '\n');
       if (block.bold) w.push(ESC, 0x45, 0);
       return;
-    case 'divider':
+    }
+    case 'divider': {
+      const cols = selectFont(w, layout, block.font);
       w.text(
         toAscii(block.char ?? '-')
           .slice(0, 1)
           .repeat(cols) + '\n'
       );
       return;
+    }
     case 'qrcode': {
       const data = toAscii(block.data);
       const len = data.length + 3;
@@ -196,11 +221,15 @@ function encodeBlock(w: ByteWriter, block: Block, cols: number) {
 
 /** Encodes a receipt as ESC/POS commands. */
 export function encodeReceipt(receipt: Receipt): Uint8Array {
-  const cols = receipt.columns ?? 32;
-  if (!Number.isInteger(cols) || cols < 8) throw new RangeError('columns must be an integer >= 8');
+  const columnsA = receipt.columns ?? PAPER_COLUMNS[receipt.paper ?? '58mm'];
+  if (!Number.isInteger(columnsA) || columnsA < 8) {
+    throw new RangeError('columns must be an integer >= 8');
+  }
+  const layout: Layout = { columnsA, font: receipt.font ?? 'a' };
   const w = new ByteWriter();
   w.push(ESC, 0x40); // initialize
-  for (const block of receipt.blocks) encodeBlock(w, block, cols);
+  for (const block of receipt.blocks) encodeBlock(w, block, layout);
+  w.push(ESC, 0x4d, 0); // back to font A for whatever prints next
   w.push(ESC, 0x64, Math.min(255, Math.max(0, receipt.feedLines ?? 4)));
   if (receipt.cut) w.push(GS, 0x56, 0x01); // partial cut
   return Uint8Array.from(w.bytes);

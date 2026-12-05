@@ -1,4 +1,6 @@
-import { columns, encodeReceipt, toAscii, toBase64, wrapText } from '../escpos';
+import { columns, encodeReceipt, paperColumns, toAscii, toBase64, wrapText } from '../escpos';
+
+const dashes = (bytes: Uint8Array) => Array.from(bytes).filter((b) => b === 0x2d).length;
 
 describe('toAscii', () => {
   it('transliterates accents and keeps ASCII', () => {
@@ -40,9 +42,32 @@ describe('encodeReceipt', () => {
     expect(bytes).toEqual(expect.arrayContaining([0x48, 0x69, 0x0a]));
   });
   it('draws a divider across all columns', () => {
-    const bytes = encodeReceipt({ columns: 48, blocks: [{ type: 'divider' }], feedLines: 0 });
-    const dashes = Array.from(bytes).filter((b) => b === 0x2d).length;
-    expect(dashes).toBe(48);
+    expect(dashes(encodeReceipt({ columns: 48, blocks: [{ type: 'divider' }] }))).toBe(48);
+  });
+  it('uses the paper preset for the line width', () => {
+    expect(dashes(encodeReceipt({ blocks: [{ type: 'divider' }] }))).toBe(32);
+    expect(dashes(encodeReceipt({ paper: '80mm', blocks: [{ type: 'divider' }] }))).toBe(48);
+  });
+  it('lets columns override the paper preset', () => {
+    expect(
+      dashes(encodeReceipt({ paper: '80mm', columns: 42, blocks: [{ type: 'divider' }] }))
+    ).toBe(42);
+  });
+  it('fits more characters in font B and selects it with ESC M', () => {
+    const bytes = encodeReceipt({ paper: '80mm', font: 'b', blocks: [{ type: 'divider' }] });
+    expect(dashes(bytes)).toBe(64);
+    expect(Array.from(bytes).slice(2, 5)).toEqual([0x1b, 0x4d, 1]);
+  });
+  it('lets a block override the receipt font', () => {
+    const bytes = encodeReceipt({
+      blocks: [{ type: 'divider', font: 'b' }, { type: 'divider' }],
+    });
+    expect(dashes(bytes)).toBe(42 + 32);
+  });
+  it('wraps text at the font B width', () => {
+    const text = 'x'.repeat(42);
+    const bytes = Array.from(encodeReceipt({ font: 'b', blocks: [{ type: 'text', text }] }));
+    expect(bytes.filter((b) => b === 0x0a)).toHaveLength(1);
   });
   it('encodes the QR code length in the store command', () => {
     const bytes = Array.from(encodeReceipt({ blocks: [{ type: 'qrcode', data: 'abc' }] }));
@@ -52,6 +77,15 @@ describe('encodeReceipt', () => {
   it('appends a cut when asked', () => {
     const bytes = Array.from(encodeReceipt({ blocks: [], cut: true }));
     expect(bytes.slice(-3)).toEqual([0x1d, 0x56, 0x01]);
+  });
+});
+
+describe('paperColumns', () => {
+  it('knows the common widths', () => {
+    expect(paperColumns('58mm')).toBe(32);
+    expect(paperColumns('58mm', 'b')).toBe(42);
+    expect(paperColumns('80mm')).toBe(48);
+    expect(paperColumns('80mm', 'b')).toBe(64);
   });
 });
 

@@ -24,7 +24,7 @@ Tem código nativo, então não roda no Expo Go. Use um [development build](http
 import { print } from '@maistechtecnologia/expo-sunmi-printer';
 
 await print({
-  columns: 32, // bobina de 58 mm; 48 para 80 mm
+  paper: '58mm', // ou '80mm'
   blocks: [
     { type: 'text', text: 'LANCHONETE EXEMPLO', align: 'center', bold: true, size: 'large' },
     { type: 'divider' },
@@ -43,6 +43,18 @@ import { listPairedPrinters, print } from '@maistechtecnologia/expo-sunmi-printe
 const [impressora] = await listPairedPrinters();
 await print(cupom, { type: 'bluetooth', address: impressora.address });
 ```
+
+## Tamanhos de bobina e fontes
+
+| `paper` | Fonte A (padrão) | Fonte B (`font: 'b'`) |
+| --- | --- | --- |
+| `58mm` (padrão) | 32 caracteres | 42 caracteres |
+| `80mm` | 48 caracteres | 64 caracteres |
+
+- A quebra de linha, as colunas, o separador e o texto grande seguem a largura.
+- A fonte B é condensada: cabe mais texto por linha, com letra menor. Vale para o cupom todo (`font: 'b'`) ou só para um bloco.
+- Algumas impressoras de 80 mm têm área útil menor. Nesse caso, passe `columns` com a largura da fonte A (por exemplo `columns: 42`); a fonte B é calculada a partir dela.
+- Os portáteis SUNMI (linhas V e P) só aceitam bobina de 58 mm. A de 80 mm vale para impressoras Bluetooth externas e aparelhos com impressora de 80 mm.
 
 Os blocos, as funções e os códigos de erro estão descritos no [README em inglês](./README.md#receipt-blocks).
 

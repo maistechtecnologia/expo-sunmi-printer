@@ -5,7 +5,7 @@ import { encodeReceipt, toBase64 } from './escpos';
 import type { DeviceInfo, PairedDevice, Receipt, Target } from './types';
 
 export * from './types';
-export { encodeReceipt, toAscii, wrapText, columns, toBase64 } from './escpos';
+export { encodeReceipt, paperColumns, toAscii, wrapText, columns, toBase64 } from './escpos';
 
 export function getDeviceInfo(): DeviceInfo {
   return NativeModule.getDeviceInfo();
