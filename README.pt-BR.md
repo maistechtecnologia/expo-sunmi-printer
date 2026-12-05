@@ -1,5 +1,10 @@
 # expo-sunmi-printer
 
+[![npm version](https://img.shields.io/npm/v/@maistechtecnologia/expo-sunmi-printer)](https://www.npmjs.com/package/@maistechtecnologia/expo-sunmi-printer)
+[![npm downloads](https://img.shields.io/npm/dm/@maistechtecnologia/expo-sunmi-printer)](https://www.npmjs.com/package/@maistechtecnologia/expo-sunmi-printer)
+[![CI](https://github.com/maistechtecnologia/expo-sunmi-printer/actions/workflows/ci.yml/badge.svg)](https://github.com/maistechtecnologia/expo-sunmi-printer/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
 Impressão de cupons em impressoras térmicas para Expo e React Native no Android:
 
 - **Impressora embutida dos SUNMI** (P2, V2, V2 Pro e outros portáteis com impressora), pelo serviço de impressão oficial da SUNMI: texto com acentos, tamanho de fonte livre, estado da impressora e confirmação real da impressão.
@@ -15,14 +20,14 @@ Você descreve o cupom uma vez, como dados, e a biblioteca imprime na impressora
 Código aberto sob a licença MIT. Contribuições e relatos de compatibilidade são
 bem-vindos; consulte [como contribuir](./CONTRIBUTING.md) (em inglês).
 
-O pacote ainda não foi publicado no npm. O comando abaixo será usado após a
-publicação. Para testar agora, clone o repositório e siga o
-[guia de desenvolvimento](./CONTRIBUTING.md#set-up).
+A versão **0.1.0** está disponível no [npm](https://www.npmjs.com/package/@maistechtecnologia/expo-sunmi-printer)
+na organização `@maistechtecnologia`. Instale com o comando abaixo.
+Para contribuir com a biblioteca, siga o [guia de desenvolvimento](./CONTRIBUTING.md#set-up).
 
 Base de desenvolvimento: Expo SDK 58 / React Native 0.88. Outras versões ainda
 não foram verificadas. Consulte os aparelhos efetivamente testados no README.
 
-## Instalação (após publicação no npm)
+## Instalação
 
 ```sh
 npx expo install @maistechtecnologia/expo-sunmi-printer
