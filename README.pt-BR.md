@@ -10,7 +10,19 @@ Você descreve o cupom uma vez, como dados, e a biblioteca imprime na impressora
 
 > Sem vínculo com a SUNMI. "SUNMI" é marca do seu titular e aparece aqui só para indicar compatibilidade.
 
-## Instalação
+## Estado do projeto
+
+Código aberto sob a licença MIT. Contribuições e relatos de compatibilidade são
+bem-vindos; consulte [como contribuir](./CONTRIBUTING.md) (em inglês).
+
+O pacote ainda não foi publicado no npm. O comando abaixo será usado após a
+publicação. Para testar agora, clone o repositório e siga o
+[guia de desenvolvimento](./CONTRIBUTING.md#set-up).
+
+Base de desenvolvimento: Expo SDK 58 / React Native 0.88. Outras versões ainda
+não foram verificadas. Consulte os aparelhos efetivamente testados no README.
+
+## Instalação (após publicação no npm)
 
 ```sh
 npx expo install @maistechtecnologia/expo-sunmi-printer

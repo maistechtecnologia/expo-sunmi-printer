@@ -10,7 +10,7 @@
     "test": "jest",
     "prepare": "tsc -p .",
     "typecheck": "tsc --noEmit -p .",
-    "prepublishOnly": "npm run lint && npm test && npm run build"
+    "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build"
   },
   "keywords": [
     "react-native",
@@ -76,6 +76,7 @@
     "README.md",
     "README.pt-BR.md",
     "LICENSE",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "CONTRIBUTING.md"
   ]
 }
