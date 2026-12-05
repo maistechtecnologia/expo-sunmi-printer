@@ -20,7 +20,7 @@ Você descreve o cupom uma vez, como dados, e a biblioteca imprime na impressora
 Código aberto sob a licença MIT. Contribuições e relatos de compatibilidade são
 bem-vindos; consulte [como contribuir](./CONTRIBUTING.md) (em inglês).
 
-A versão **0.1.0** está disponível no [npm](https://www.npmjs.com/package/@maistechtecnologia/expo-sunmi-printer)
+A versão **0.1.1** está disponível no [npm](https://www.npmjs.com/package/@maistechtecnologia/expo-sunmi-printer)
 na organização `@maistechtecnologia`. Instale com o comando abaixo.
 Para contribuir com a biblioteca, siga o [guia de desenvolvimento](./CONTRIBUTING.md#set-up).
 

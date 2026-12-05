@@ -1,6 +1,6 @@
 {
   "name": "@maistechtecnologia/expo-sunmi-printer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Thermal receipt printing for Expo: SUNMI built-in printers and Bluetooth ESC/POS printers",
   "main": "build/index.js",
   "types": "build/index.d.ts",
