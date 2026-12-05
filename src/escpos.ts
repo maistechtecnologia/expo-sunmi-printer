@@ -141,7 +141,16 @@ function fontColumns(columnsA: number, font: Font): number {
   return font === 'b' ? Math.floor((columnsA * 12) / 9) : columnsA;
 }
 
-type Layout = { columnsA: number; font: Font };
+type Layout = { columnsA: number; font: Font; fontB: boolean };
+
+export type EncodeOptions = {
+  /**
+   * Whether the printer supports font B (`ESC M`). When `false`, font B blocks print in font A and
+   * wrap at the font A width. `print` sets this for you: SUNMI built-in printers ignore `ESC M`.
+   * Default `true`.
+   */
+  fontB?: boolean;
+};
 
 const ALIGN: Record<Align, number> = { left: 0, center: 1, right: 2 };
 const SIZE: Record<TextSize, number> = { normal: 0x00, tall: 0x01, large: 0x11 };
@@ -157,6 +166,7 @@ class ByteWriter {
 }
 
 function selectFont(w: ByteWriter, layout: Layout, font: Font | undefined): number {
+  if (!layout.fontB) return layout.columnsA;
   const f = font ?? layout.font;
   w.push(ESC, 0x4d, f === 'b' ? 1 : 0);
   return fontColumns(layout.columnsA, f);
@@ -220,16 +230,16 @@ function encodeBlock(w: ByteWriter, block: Block, layout: Layout) {
 }
 
 /** Encodes a receipt as ESC/POS commands. */
-export function encodeReceipt(receipt: Receipt): Uint8Array {
+export function encodeReceipt(receipt: Receipt, options: EncodeOptions = {}): Uint8Array {
   const columnsA = receipt.columns ?? PAPER_COLUMNS[receipt.paper ?? '58mm'];
   if (!Number.isInteger(columnsA) || columnsA < 8) {
     throw new RangeError('columns must be an integer >= 8');
   }
-  const layout: Layout = { columnsA, font: receipt.font ?? 'a' };
+  const layout: Layout = { columnsA, font: receipt.font ?? 'a', fontB: options.fontB ?? true };
   const w = new ByteWriter();
   w.push(ESC, 0x40); // initialize
   for (const block of receipt.blocks) encodeBlock(w, block, layout);
-  w.push(ESC, 0x4d, 0); // back to font A for whatever prints next
+  if (layout.fontB) w.push(ESC, 0x4d, 0); // back to font A for whatever prints next
   w.push(ESC, 0x64, Math.min(255, Math.max(0, receipt.feedLines ?? 4)));
   if (receipt.cut) w.push(GS, 0x56, 0x01); // partial cut
   return Uint8Array.from(w.bytes);

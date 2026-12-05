@@ -64,6 +64,12 @@ describe('encodeReceipt', () => {
     });
     expect(dashes(bytes)).toBe(42 + 32);
   });
+  it('falls back to font A when the printer has no font B', () => {
+    const bytes = encodeReceipt({ font: 'b', blocks: [{ type: 'divider' }] }, { fontB: false });
+    expect(dashes(bytes)).toBe(32);
+    const escM = Array.from(bytes).some((b, i, a) => b === 0x1b && a[i + 1] === 0x4d);
+    expect(escM).toBe(false);
+  });
   it('wraps text at the font B width', () => {
     const text = 'x'.repeat(42);
     const bytes = Array.from(encodeReceipt({ font: 'b', blocks: [{ type: 'text', text }] }));

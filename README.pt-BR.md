@@ -53,6 +53,7 @@ await print(cupom, { type: 'bluetooth', address: impressora.address });
 
 - A quebra de linha, as colunas, o separador e o texto grande seguem a largura.
 - A fonte B é condensada: cabe mais texto por linha, com letra menor. Vale para o cupom todo (`font: 'b'`) ou só para um bloco.
+- **A impressora embutida dos SUNMI não tem fonte B** (testado no P2: ela ignora `ESC M` e `ESC !`). Ao imprimir nela, `print` usa a fonte A e quebra as linhas na largura da fonte A, para o layout não se perder. Impressoras Bluetooth externas costumam aceitar a fonte B.
 - Algumas impressoras de 80 mm têm área útil menor. Nesse caso, passe `columns` com a largura da fonte A (por exemplo `columns: 42`); a fonte B é calculada a partir dela.
 - Os portáteis SUNMI (linhas V e P) só aceitam bobina de 58 mm. A de 80 mm vale para impressoras Bluetooth externas e aparelhos com impressora de 80 mm.
 

@@ -68,6 +68,7 @@ await print(receipt, { type: 'bluetooth', address: printer.address });
 
 - Line wrapping, column alignment, dividers and `large` text all follow the width.
 - Font B is a condensed font: more text per line, smaller print. Set it for the whole receipt (`font: 'b'`) or per block.
+- **SUNMI built-in printers have no font B** (tested on the P2: they ignore `ESC M` and `ESC !`). When printing there, `print` uses font A and wraps at the font A width, so the layout stays intact. External Bluetooth printers usually support font B.
 - Some 80 mm printers have a narrower printable area. Pass `columns` with the font A width (for example `columns: 42`); font B is derived from it.
 - `paperColumns(paper, font)` returns the width, if you lay out text yourself.
 
@@ -80,7 +81,7 @@ SUNMI handhelds (V and P series) take 58 mm paper only. 80 mm applies to externa
 | `print(receipt, target?)` | Encodes and prints a receipt. |
 | `printRaw(bytes, target?)` | Sends raw ESC/POS bytes. |
 | `paperColumns(paper, font?)` | Characters per line for a paper width and font. |
-| `encodeReceipt(receipt)` | Returns the ESC/POS bytes without printing (useful for tests, previews or sending them elsewhere). |
+| `encodeReceipt(receipt, options?)` | Returns the ESC/POS bytes without printing (useful for tests, previews or sending them elsewhere). `options.fontB: false` prints font B blocks in font A, for printers without font B. |
 | `hasBuiltInPrinter()` | `true` on SUNMI devices with an internal printer. |
 | `listPairedPrinters()` | Paired Bluetooth devices that may be printers (computers and audio devices are skipped). |
 | `getDefaultTarget()` | `{ type: 'builtin' }` on SUNMI devices, otherwise `null`. |

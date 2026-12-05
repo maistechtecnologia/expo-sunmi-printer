@@ -8,7 +8,8 @@ export type Paper = '58mm' | '80mm';
 
 /**
  * Printer font. `a` is the standard 12×24 dot font; `b` is the condensed 9×17 font, which fits about
- * a third more characters per line (42 on 58 mm, 64 on 80 mm).
+ * a third more characters per line (42 on 58 mm, 64 on 80 mm). SUNMI built-in printers have no
+ * font B; `print` falls back to font A for them.
  */
 export type Font = 'a' | 'b';
 

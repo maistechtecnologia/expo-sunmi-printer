@@ -5,6 +5,7 @@ import { encodeReceipt, toBase64 } from './escpos';
 import type { DeviceInfo, PairedDevice, Receipt, Target } from './types';
 
 export * from './types';
+export type { EncodeOptions } from './escpos';
 export { encodeReceipt, paperColumns, toAscii, wrapText, columns, toBase64 } from './escpos';
 
 export function getDeviceInfo(): DeviceInfo {
@@ -41,17 +42,29 @@ export async function getDefaultTarget(): Promise<Target | null> {
   return (await hasBuiltInPrinter()) ? { type: 'builtin' } : null;
 }
 
-/** Sends raw ESC/POS bytes. */
-export async function printRaw(bytes: Uint8Array, target?: Target): Promise<void> {
+async function resolveTarget(target?: Target): Promise<Target> {
   await ensurePermission();
   const resolved = target ?? (await getDefaultTarget());
   if (!resolved) throw new Error('No built-in printer found: pass a Bluetooth target.');
-  const data = toBase64(bytes);
-  if (resolved.type === 'builtin') await NativeModule.printBuiltIn(data);
-  else await NativeModule.printBluetooth(resolved.address, data);
+  return resolved;
 }
 
-/** Prints a receipt. Without a target, uses the SUNMI built-in printer. */
-export function print(receipt: Receipt, target?: Target): Promise<void> {
-  return printRaw(encodeReceipt(receipt), target);
+async function send(bytes: Uint8Array, target: Target): Promise<void> {
+  const data = toBase64(bytes);
+  if (target.type === 'builtin') await NativeModule.printBuiltIn(data);
+  else await NativeModule.printBluetooth(target.address, data);
+}
+
+/** Sends raw ESC/POS bytes. */
+export async function printRaw(bytes: Uint8Array, target?: Target): Promise<void> {
+  await send(bytes, await resolveTarget(target));
+}
+
+/**
+ * Prints a receipt. Without a target, uses the SUNMI built-in printer.
+ * SUNMI built-in printers have no font B: those blocks print in font A.
+ */
+export async function print(receipt: Receipt, target?: Target): Promise<void> {
+  const resolved = await resolveTarget(target);
+  await send(encodeReceipt(receipt, { fontB: resolved.type !== 'builtin' }), resolved);
 }
