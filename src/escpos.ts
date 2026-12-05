@@ -129,7 +129,7 @@ export function columns(left: string, right: string, width: number): string {
   return left.slice(0, Math.max(0, width - right.length - 1)) + ' ' + right;
 }
 
-const PAPER_COLUMNS: Record<Paper, number> = { '58mm': 32, '80mm': 48 };
+export const PAPER_COLUMNS: Record<Paper, number> = { '58mm': 32, '80mm': 48 };
 
 /** Characters per line for a paper width and font: 58mm → 32 (a) / 42 (b); 80mm → 48 (a) / 64 (b). */
 export function paperColumns(paper: Paper, font: Font = 'a'): number {

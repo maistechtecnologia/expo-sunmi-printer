@@ -16,3 +16,8 @@ android {
     abortOnError false
   }
 }
+
+dependencies {
+  // Official SUNMI printer SDK (Apache-2.0): binds to the built-in printer service.
+  implementation 'com.sunmi:printerlibrary:1.0.24'
+}

@@ -68,3 +68,6 @@ example/.expo/
 bridge/build/
 bridge/debug.keystore
 *.apk
+
+# logs de ferramentas locais
+*.log

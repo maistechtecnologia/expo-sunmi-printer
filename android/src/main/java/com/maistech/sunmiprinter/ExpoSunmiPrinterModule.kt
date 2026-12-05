@@ -29,6 +29,8 @@ class ExpoSunmiPrinterModule : Module() {
   /** One job at a time: a printer is a single shared resource. */
   private val lock = Any()
 
+  private val builtIn = BuiltInPrinter { appContext.reactContext }
+
   private val adapter: BluetoothAdapter?
     get() {
       val context = appContext.reactContext ?: return null
@@ -67,6 +69,24 @@ class ExpoSunmiPrinterModule : Module() {
         }
         .sortedBy { if (it.bluetoothClass?.majorDeviceClass == BluetoothClass.Device.Major.IMAGING) 0 else 1 }
         .map { mapOf("name" to (it.name ?: it.address), "address" to it.address) }
+    }
+
+    /** True when the SUNMI printer service is installed and reports a printer. */
+    AsyncFunction("isPrinterServiceAvailable") {
+      builtIn.isAvailable()
+    }
+
+    /** Built-in printer state from the SUNMI printer service: `{ state, code, ready }`. */
+    AsyncFunction("getPrinterStatus") {
+      builtIn.status()
+    }
+
+    /**
+     * Prints a job on the built-in printer through the SUNMI printer service and resolves once the
+     * printer confirms it. Rejects with `ERR_SERVICE_UNAVAILABLE` when there is no service.
+     */
+    AsyncFunction("printBuiltInJob") { ops: List<Map<String, Any?>> ->
+      synchronized(lock) { builtIn.print(ops) }
     }
 
     /** Prints on the SUNMI built-in printer. `data` is ESC/POS encoded as base64. */

@@ -19,6 +19,12 @@ export function testPage(device: string): Receipt {
       { type: 'text', text: 'Font B: 42 characters per line', font: 'b' },
       { type: 'text', text: '123456789012345678901234567890123456789012', font: 'b' },
       { type: 'columns', left: 'Condensed columns', right: '1,234.56', font: 'b' },
+      { type: 'divider' },
+      { type: 'text', text: 'Acentos: São Luís, Açaí, Coração, Pão, Ônibus, 1º 2ª' },
+      { type: 'text', text: 'fontSize 16: 48 characters per line', fontSize: 16 },
+      { type: 'text', text: '123456789012345678901234567890123456789012345678', fontSize: 16 },
+      { type: 'divider', fontSize: 16 },
+      { type: 'text', text: 'fontSize 32', fontSize: 32, bold: true },
     ],
   };
 }

@@ -4,6 +4,7 @@ import {
   type Target,
   getDefaultTarget,
   getDeviceInfo,
+  getPrinterStatus,
   listPairedPrinters,
   print,
 } from '@maistechtecnologia/expo-sunmi-printer';
@@ -25,12 +26,15 @@ export default function App() {
   const [hasBuiltIn, setHasBuiltIn] = useState(false);
   const [paired, setPaired] = useState<PairedDevice[]>([]);
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
+  const [printerState, setPrinterState] = useState('');
 
   const refresh = useCallback(async () => {
     try {
       const fallback = await getDefaultTarget();
       setHasBuiltIn(fallback?.type === 'builtin');
       setTarget((current) => current ?? fallback);
+      const st = await getPrinterStatus();
+      setPrinterState(`${st.state} (${st.code})`);
       setPaired(await listPairedPrinters());
     } catch (e) {
       setStatus({ kind: 'error', message: (e as Error).message });
@@ -48,7 +52,8 @@ export default function App() {
       await print(receipt, target);
       setStatus({ kind: 'ok', message: `${name} sent to ${targetLabel(target)}.` });
     } catch (e) {
-      setStatus({ kind: 'error', message: (e as Error).message });
+      const code = (e as { code?: string }).code;
+      setStatus({ kind: 'error', message: `${code ? code + ': ' : ''}${(e as Error).message}` });
     }
   }
 
@@ -68,7 +73,7 @@ export default function App() {
           <Choice
             active={target?.type === 'builtin'}
             title="Built-in printer"
-            detail="SUNMI internal printer"
+            detail={`SUNMI internal printer · ${printerState}`}
             onPress={() => setTarget({ type: 'builtin' })}
           />
         )}
