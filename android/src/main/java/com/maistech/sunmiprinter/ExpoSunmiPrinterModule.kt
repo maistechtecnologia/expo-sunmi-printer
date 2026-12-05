@@ -1,5 +1,7 @@
 package com.maistech.sunmiprinter
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothClass
@@ -120,7 +122,11 @@ class ExpoSunmiPrinterModule : Module() {
     if (bt.bondedDevices.none { it.address == address }) {
       throw PrinterException("ERR_NOT_PAIRED", "Printer $address is not paired with this device.")
     }
-    bt.cancelDiscovery()
+    // On Android 12+, cancelDiscovery needs SCAN even for an already paired printer.
+    // Printing only needs CONNECT, so skip this optional optimization without SCAN.
+    val canCancelDiscovery = Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
+      appContext.reactContext?.checkSelfPermission(Manifest.permission.BLUETOOTH_SCAN) == PackageManager.PERMISSION_GRANTED
+    if (canCancelDiscovery) bt.cancelDiscovery()
     var socket: BluetoothSocket? = null
     try {
       socket = bt.getRemoteDevice(address).createRfcommSocketToServiceRecord(SPP)

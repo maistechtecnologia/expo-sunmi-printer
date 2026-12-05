@@ -22,7 +22,7 @@ You describe a receipt once, as plain data, and the library prints it on whichev
 Open source under the MIT license. Contributions and printer compatibility reports
 are welcome; see [Contributing](./CONTRIBUTING.md).
 
-Version **0.1.1** is available on [npm](https://www.npmjs.com/package/@maistechtecnologia/expo-sunmi-printer)
+Version **0.1.2** is available on [npm](https://www.npmjs.com/package/@maistechtecnologia/expo-sunmi-printer)
 under the `@maistechtecnologia` organization. Install it with the command below.
 To work on the library, follow the [development setup](./CONTRIBUTING.md#set-up).
 
